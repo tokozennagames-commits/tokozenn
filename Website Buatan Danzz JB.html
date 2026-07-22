@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Zenn - Ready Akun FF & ML</title>
+    <!-- Font Awesome Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #f5f5f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        /* iOS Navigation Bar Header */
+        .navbar {
+            width: 100%;
+            max-width: 480px;
+            padding: 16px 20px;
+            background: rgba(22, 22, 23, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .navbar-title {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 0 16px;
+        }
+
+        /* Screen Transitions */
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Welcome / Home Hero Section */
+        .hero-section {
+            padding: 36px 20px 28px;
+            text-align: center;
+            margin-top: 20px;
+            background: rgba(28, 28, 30, 0.65);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .avatar-badge {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2c2c2e, #3a3a3c);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0A84FF;
+            box-shadow: 0 0 20px rgba(10, 132, 255, 0.35);
+        }
+
+        .avatar-badge i {
+            font-size: 32px;
+            color: #0A84FF;
+        }
+
+        .store-owner {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8e8e93;
+            margin-bottom: 6px;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+
+        .welcome-desc {
+            font-size: 14px;
+            color: #aeaeb2;
+            line-height: 1.45;
+            margin-bottom: 22px;
+            font-weight: 400;
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background: rgba(10, 132, 255, 0.15);
+            color: #0A84FF;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(10, 132, 255, 0.3);
+        }
+
+        /* Action Buttons Grid */
+        .home-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .ios-btn {
+            flex: 1;
+            padding: 16px 10px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .ios-btn:active {
+            transform: scale(0.96);
+            opacity: 0.8;
+        }
+
+        .btn-primary {
+            background: #0A84FF;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(10, 132, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(120, 120, 128, 0.24);
+            color: #f5f5f7;
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Catalog Header */
+        .catalog-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0 16px;
+            padding: 0 4px;
+        }
+
+        .back-btn {
+            background: rgba(120, 120, 128, 0.2);
+            color: #0A84FF;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .catalog-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Account Card Styling */
+        .account-card {
+            background: rgba(28, 28, 30, 0.8);
+            border: 0.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 230px;
+            background: #1c1c1e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            color: #30d158;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 0.5px solid rgba(48, 209, 88, 0.3);
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .card-num {
+            font-size: 12px;
+            color: #8e8e93;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 2px 0 12px;
+        }
+
+        .card-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-detail {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-detail:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-buy {
+            background: #30d158;
+            color: #000000;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-buy:active {
+            opacity: 0.85;
+            transform: scale(0.98);
+        }
+
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            padding: 10px 0;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: rgba(120, 120, 128, 0.3);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-img-wrapper {
+            transition: transform 0.2s ease-out;
+            max-width: 100%;
+            max-height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-img-wrapper img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .zoom-controls {
+            display: flex;
+            gap: 16px;
+            background: rgba(28, 28, 30, 0.8);
+            border: 0.5px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .zoom-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px 10px;
+        }
+
+        /* iOS Alert Popup */
+        .toast-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toast-overlay.active {
+            display: flex;
+        }
+
+        .ios-alert {
+            width: 270px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 14px;
+            text-align: center;
+            overflow: hidden;
+            animation: popIn 0.2s ease-out;
+            color: #000;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(1.1); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .alert-body {
+            padding: 20px 16px 16px;
+        }
+
+        .alert-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .alert-message {
+            font-size: 13px;
+            color: #3c3c43;
+            line-height: 1.35;
+        }
+
+        .alert-btn {
+            width: 100%;
+            padding: 12px;
+            background: none;
+            border: none;
+            border-top: 0.5px solid rgba(60, 60, 67, 0.29);
+            color: #007AFF;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #636366;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar">
+        <div class="navbar-title">READY AKUN FF ML</div>
+    </nav>
+
+    <div class="container">
+        <!-- HALAMAN UTAMA / HOME -->
+        <section id="home-screen" class="screen active">
+            <div class="hero-section">
+                <div class="avatar-badge">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div class="store-owner">PEMILIK TOKO: ZENN</div>
+                <div class="badge-tag"><i class="fa-solid fa-shield-halved"></i> TOKO TERPERCAYA</div>
+                <h1 class="welcome-title">Selamat Datang Pembeli & Renter!</h1>
+                <p class="welcome-desc">
+                    Pusat jual beli & rental akun Free Fire dan Mobile Legends kualitas terbaik. Silakan pilih menu di bawah ini.
+                </p>
+
+                <div class="home-actions">
+                    <button class="ios-btn btn-primary" onclick="showScreen('catalog-screen')">
+                        <i class="fa-solid fa-cart-shopping"></i> BELI AKUN
+                    </button>
+                    <button class="ios-btn btn-secondary" onclick="showRentalAlert()">
+                        <i class="fa-solid fa-key"></i> RENTAL AKUN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN KATALOG AKUN -->
+        <section id="catalog-screen" class="screen">
+            <div class="catalog-header">
+                <button class="back-btn" onclick="showScreen('home-screen')">
+                    <i class="fa-solid fa-chevron-left"></i> Kembali
+                </button>
+                <div class="catalog-title">Daftar Akun</div>
+            </div>
+
+            <!-- AKUN FOTO 1 -->
+            <div class="account-card">
+                <div class="card-img-container">
+                    <img src="IMG-20260721-WA0243.jpg" alt="Akun 1 - 120k VAULT 300+" onerror="this.src='https://via.placeholder.com/600x1200/1c1c1e/ffffff?text=Akun+1+(120k)'">
+                    <span class="card-badge">VAULT 300+</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-num">AKUN NOMOR 1</div>
+                    <div class="card-price">120k <span style="font-size: 14px; font-weight: 400; color: #8e8e93;">(VAULT 300+)</span></div>
+                    
+                    <div class="card-buttons">
+                        <button class="btn-detail" onclick="openModal('IMG-20260721-WA0243.jpg', 'Akun Nomor 1 - 120k VAULT 300+')">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> LIHAT DETAIL AKUN
+                        </button>
+                        <a href="https://wa.me/628131529630?text=Kak%20aku%20mau%20beli%20akun%20yang%20120k%20VAULT%20300" target="_blank" class="btn-buy">
+                            <i class="fa-brands fa-whatsapp"></i> BELI AKUN
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKUN FOTO 2 -->
+            <div class="account-card">
+                <div class="card-img-container">
+                    <img src="IMG-20260721-WA0245.jpg" alt="Akun 2 - 80k VAULT 100+" onerror="this.src='https://via.placeholder.com/600x1200/1c1c1e/ffffff?text=Akun+2+(80k)'">
+                    <span class="card-badge">VAULT 100+</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-num">AKUN NOMOR 2</div>
+                    <div class="card-price">80k <span style="font-size: 14px; font-weight: 400; color: #8e8e93;">(VAULT 100+)</span></div>
+                    
+                    <div class="card-buttons">
+                        <button class="btn-detail" onclick="openModal('IMG-20260721-WA0245.jpg', 'Akun Nomor 2 - 80k VAULT 100+')">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> LIHAT DETAIL AKUN
+                        </button>
+                        <a href="https://wa.me/628131529630?text=Kak%20aku%20mau%20beli%20akun%20yang%2080k%20VAULT%20100" target="_blank" class="btn-buy">
+                            <i class="fa-brands fa-whatsapp"></i> BELI AKUN
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKUN FOTO 3 -->
+            <div class="account-card">
+                <div class="card-img-container">
+                    <img src="IMG-20260721-WA0247.jpg" alt="Akun 3 - 600k VAULT 300+" onerror="this.src='https://via.placeholder.com/600x1200/1c1c1e/ffffff?text=Akun+3+(600k)'">
+                    <span class="card-badge">VAULT 300+</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-num">AKUN NOMOR 3</div>
+                    <div class="card-price">600k <span style="font-size: 14px; font-weight: 400; color: #8e8e93;">(VAULT 300+)</span></div>
+                    
+                    <div class="card-buttons">
+                        <button class="btn-detail" onclick="openModal('IMG-20260721-WA0247.jpg', 'Akun Nomor 3 - 600k VAULT 300+')">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> LIHAT DETAIL AKUN
+                        </button>
+                        <a href="https://wa.me/628131529630?text=Kak%20aku%20mau%20beli%20akun%20yang%20600k%20VAULT%20300" target="_blank" class="btn-buy">
+                            <i class="fa-brands fa-whatsapp"></i> BELI AKUN
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            &copy; Zenn Store &bull; READY AKUN FF ML
+        </footer>
+    </div>
+
+    <!-- MODAL PRATINJAU FOTO & ZOOM -->
+    <div id="image-modal" class="modal">
+        <div class="modal-header">
+            <span id="modal-title" class="modal-title">Detail Akun</span>
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+            <div class="modal-img-wrapper" id="img-wrapper">
+                <img id="modal-img" src="" alt="Detail Akun">
+            </div>
+        </div>
+        <div class="zoom-controls">
+            <button class="zoom-btn" onclick="zoom(-0.25)"><i class="fa-solid fa-minus"></i></button>
+            <button class="zoom-btn" onclick="resetZoom()"><i class="fa-solid fa-rotate-right"></i></button>
+            <button class="zoom-btn" onclick="zoom(0.25)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+    </div>
+
+    <!-- IOS ALERT POPUP (RENTAL UNAVAILABLE) -->
+    <div id="rental-alert" class="toast-overlay">
+        <div class="ios-alert">
+            <div class="alert-body">
+                <div class="alert-title">Layanan Rental</div>
+                <div class="alert-message">Mohon maaf, saat ini layanan RENTAL AKUN belum tersedia. Silakan pilih menu BELI AKUN.</div>
+            </div>
+            <button class="alert-btn" onclick="closeRentalAlert()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smoot
